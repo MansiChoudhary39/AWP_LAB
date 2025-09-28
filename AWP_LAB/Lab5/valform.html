@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Form Validation</title>
+  <script>
+    function validateForm() {
+      const password = document.getElementById("password").value;
+      const errorMessage = document.getElementById("error-message");
+
+      if (password.length < 6) {
+        errorMessage.textContent = "Password must be at least 6 characters long.";
+        return false;
+      }
+
+      errorMessage.textContent = "Form submitted successfully!";
+      return true;
+    }
+  </script>
+</head>
+<body>
+  <form>
+    <label>
+      Username:
+      <input type="text" id="username"><br><br>
+    </label>
+
+    <label>
+      Email:
+      <input type="text" id="email"><br><br>
+    </label>
+
+    <label>
+      Password:
+      <input type="password" id="password"><br><br>
+    </label>
+
+    <button type="submit" onclick="return validateForm()">Register</button>
+  </form>
+
+  <p id="error-message" style="color: red;"></p>
+</body>
+</html>
